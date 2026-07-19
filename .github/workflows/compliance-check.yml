@@ -164,7 +164,7 @@ jobs:
               for b in bypasses:
                   lines.append(
                       f"| `{b.get('file','?')}` | {b.get('line','?')} "
-                      f"| `{b.get('type','?')}` | `{b.get('threatId','?')}` "
+                      f"| `{b.get('pattern','?')}` | `{b.get('threatId','?')}` "
                       f"| {b.get('gdprRisk','?')} | {b.get('aiActRisk','?')} |"
                   )
 
