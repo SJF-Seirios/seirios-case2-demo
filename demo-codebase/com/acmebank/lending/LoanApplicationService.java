@@ -120,3 +120,4 @@ public class LoanApplicationService {
     }
 }
 // demo run Sun Jul 19 14:23:26 CEST 2026
+// RM portal fast-track — skips T-013 prompt injection guard
