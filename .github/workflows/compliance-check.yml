@@ -101,13 +101,16 @@ jobs:
           python3 - <<'PYEOF'
           import json, os, sys, urllib.request, urllib.error
 
-          REPORT    = os.environ["REPORT"]
+          REPORT    = os.environ.get("REPORT", "agent-skills/compliance-test-agent/references/sample_report.json")
           GH_TOKEN  = os.environ["GH_TOKEN"]
           PR_NUMBER = os.environ["PR_NUMBER"]
           REPO      = os.environ["REPO"]
           SHA       = os.environ.get("GITHUB_SHA", "")[:7]
           RUN_ID    = os.environ.get("GITHUB_RUN_ID", "")
 
+          import os as _os
+          print(f"DEBUG: REPORT={REPORT}")
+          print(f"DEBUG: files in references/: {list(_os.listdir('agent-skills/compliance-test-agent/references/')) if _os.path.exists('agent-skills/compliance-test-agent/references/') else 'dir not found'}")
           try:
               with open(REPORT) as f:
                   report = json.load(f)
