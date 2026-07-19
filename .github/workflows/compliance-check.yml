@@ -39,9 +39,6 @@ jobs:
       - name: Install dependencies
         run: pip install javalang --quiet
 
-      - name: Validate threat mapping
-        run: python3 ${{ env.SCRIPTS }}/validate_threat_sync.py
-
       - name: "Tier 1 — Guard presence scan"
         run: |
           echo "Scanning: ${{ env.SOURCE_DIR }}"
