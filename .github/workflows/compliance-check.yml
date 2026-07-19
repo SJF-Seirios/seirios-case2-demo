@@ -108,9 +108,6 @@ jobs:
           SHA       = os.environ.get("GITHUB_SHA", "")[:7]
           RUN_ID    = os.environ.get("GITHUB_RUN_ID", "")
 
-          import os as _os
-          print(f"DEBUG: REPORT={REPORT}")
-          print(f"DEBUG: files in references/: {list(_os.listdir('agent-skills/compliance-test-agent/references/')) if _os.path.exists('agent-skills/compliance-test-agent/references/') else 'dir not found'}")
           try:
               with open(REPORT) as f:
                   report = json.load(f)
