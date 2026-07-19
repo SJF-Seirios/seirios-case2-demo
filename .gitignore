@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.class
+.DS_Store
+agent-skills/compliance-test-agent/scan_result.json
+agent-skills/compliance-test-agent/references/sample_report.json

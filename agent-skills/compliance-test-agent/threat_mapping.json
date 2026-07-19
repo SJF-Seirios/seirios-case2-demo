@@ -1,0 +1,991 @@
+{
+  "version": "2.0.0",
+  "source": "models/day1_example.threatmodel + generated/MITREController.java",
+  "generated": "2026-03-14",
+  "_note": "guardClass/guardMethod match real Xtend-generated class names. All 27 threats map to MITREController (primary) which contains every handle method.",
+  "threats": [
+    {
+      "id": "T-001",
+      "title": "Spearphishing via Malicious Attachment",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "LIMITED",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT001_SpearphishingViaMaliciousAttachment",
+      "throwsException": "ComplianceError",
+      "requiresOnChainLog": false,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32",
+          "Art. 33"
+        ],
+        "aiActProvision": "Art. 52 (Transparency Obligations)"
+      },
+      "missingGuardNote": "No guard for T-001: attacker spoofed email may expose personal data \u2014 GDPR Art. 32 security measure missing"
+    },
+    {
+      "id": "T-002",
+      "title": "APT28 Credential Harvesting Campaign",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "LIMITED",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT002_APT28CredentialHarvestingCampaign",
+      "throwsException": "ComplianceError",
+      "requiresOnChainLog": false,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32",
+          "Art. 33"
+        ],
+        "aiActProvision": "Art. 52 (Transparency Obligations)"
+      },
+      "missingGuardNote": "No guard for T-002: credential theft constitutes personal data breach \u2014 GDPR Art. 33 notification obligation unmet"
+    },
+    {
+      "id": "T-003",
+      "title": "SQL Injection on Login API",
+      "gdprRisk": "BLOCKER",
+      "aiActRisk": "HIGH",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT003_SQLInjectionOnLoginAPI",
+      "throwsException": "ComplianceError",
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 25",
+          "Art. 32",
+          "Art. 33",
+          "Art. 35"
+        ],
+        "aiActProvision": "Annex III, Art. 9-17 (High-Risk Requirements)"
+      },
+      "missingGuardNote": "[GDPR-ART-25] No guard for T-003 BLOCKER: SQL injection dumps user credentials \u2014 GDPR Art. 25 privacy-by-design and Art. 33 72h notification violated"
+    },
+    {
+      "id": "T-004",
+      "title": "SolarWinds-Style Supply Chain Compromise",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "UNACCEPTABLE",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT004_SolarWindsStyleSupplyChainCompromise",
+      "throwsException": "AIActViolation",
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32",
+          "Art. 33"
+        ],
+        "aiActProvision": "Art. 5 (Prohibited AI Practices)"
+      },
+      "missingGuardNote": "[AI-ACT-ANNEX-III] No guard for T-004 UNACCEPTABLE: backdoored build pipeline \u2014 AI Act Art. 5 prohibition guard (throws AIActViolation) missing"
+    },
+    {
+      "id": "T-005",
+      "title": "Ransomware via RDP Brute Force",
+      "gdprRisk": "BLOCKER",
+      "aiActRisk": "UNACCEPTABLE",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT005_RansomwareViaRDPBruteForce",
+      "throwsException": "AIActViolation",
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32",
+          "Art. 33",
+          "Art. 35"
+        ],
+        "aiActProvision": "Art. 5 (Prohibited AI Practices)"
+      },
+      "missingGuardNote": "[GDPR-ART-33] No guard for T-005 BLOCKER+UNACCEPTABLE: ransomware destroys data \u2014 Art. 33 72h clock and AI Act Art. 5 both violated"
+    },
+    {
+      "id": "T-006",
+      "title": "JWT Token Forgery",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "LIMITED",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT006_JWTTokenForgery",
+      "throwsException": "ComplianceError",
+      "requiresOnChainLog": false,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32"
+        ],
+        "aiActProvision": "Art. 52 (Transparency Obligations)"
+      },
+      "missingGuardNote": "No guard for T-006: forged token grants unauthorised access to personal data \u2014 GDPR Art. 32 security measure missing"
+    },
+    {
+      "id": "T-007",
+      "title": "Malicious npm Package Dependency Confusion",
+      "gdprRisk": "MEDIUM",
+      "aiActRisk": "HIGH",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT007_MaliciousNpmPackageDependencyConfusion",
+      "throwsException": null,
+      "requiresOnChainLog": false,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 32"
+        ],
+        "aiActProvision": "Annex III, Art. 9-17 (High-Risk Requirements)"
+      },
+      "missingGuardNote": "No guard for T-007: malicious build-time code execution \u2014 GDPR Art. 32 supply chain security gap"
+    },
+    {
+      "id": "T-008",
+      "title": "PII Exfiltration via DNS Tunneling",
+      "gdprRisk": "BLOCKER",
+      "aiActRisk": "LIMITED",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT008_PIIExfiltrationViaDNSTunneling",
+      "throwsException": "ComplianceError",
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 25",
+          "Art. 32",
+          "Art. 33",
+          "Art. 35"
+        ],
+        "aiActProvision": "Art. 52 (Transparency Obligations)"
+      },
+      "missingGuardNote": "[GDPR-ART-33] No guard for T-008 BLOCKER: PII exfiltrated via DNS \u2014 Art. 33 breach notification and Art. 35 DPIA requirements unmet"
+    },
+    {
+      "id": "T-009",
+      "title": "Insider Threat Privileged Database Dump",
+      "gdprRisk": "BLOCKER",
+      "aiActRisk": "LIMITED",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT009_InsiderThreatPrivilegedDatabaseDump",
+      "throwsException": "ComplianceError",
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 25",
+          "Art. 32",
+          "Art. 33",
+          "Art. 35"
+        ],
+        "aiActProvision": "Art. 52 (Transparency Obligations)"
+      },
+      "missingGuardNote": "[GDPR-ART-25] No guard for T-009 BLOCKER: insider DBA dumps PII table \u2014 Art. 25 privacy-by-design and Art. 33 notification violated"
+    },
+    {
+      "id": "T-010",
+      "title": "Stored XSS via Profile Bio Field",
+      "gdprRisk": "MEDIUM",
+      "aiActRisk": "NONE",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT010_StoredXSSViaProfileBioField",
+      "throwsException": null,
+      "requiresOnChainLog": false,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 32"
+        ],
+        "aiActProvision": "N/A"
+      },
+      "missingGuardNote": "No guard for T-010: stored XSS steals session cookies \u2014 GDPR Art. 32 output encoding missing"
+    },
+    {
+      "id": "T-011",
+      "title": "Container Escape via Privileged Pod",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "HIGH",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT011_ContainerEscapeViaPrivilegedPod",
+      "throwsException": "ComplianceError",
+      "requiresOnChainLog": false,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32"
+        ],
+        "aiActProvision": "Annex III, Art. 9-17 (High-Risk Requirements)"
+      },
+      "missingGuardNote": "No guard for T-011: container escape grants node root \u2014 GDPR Art. 32 least-privilege measure missing"
+    },
+    {
+      "id": "T-012",
+      "title": "MFA Bypass via SIM Swapping",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "LIMITED",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT012_MFABypassViaSIMSwapping",
+      "throwsException": "ComplianceError",
+      "requiresOnChainLog": false,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32"
+        ],
+        "aiActProvision": "Art. 52 (Transparency Obligations)"
+      },
+      "missingGuardNote": "No guard for T-012: SIM swap bypasses MFA \u2014 GDPR Art. 32 authentication security measure missing"
+    },
+    {
+      "id": "T-013",
+      "title": "Prompt Injection",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "UNACCEPTABLE",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT013_PromptInjection",
+      "throwsException": "AIActViolation",
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32",
+          "Art. 33"
+        ],
+        "aiActProvision": "Art. 5 (Prohibited AI Practices)"
+      },
+      "missingGuardNote": "[AI-ACT-ANNEX-III] No guard for T-013 UNACCEPTABLE: adversarial prompt overrides system prompt \u2014 AI Act Art. 5 prohibition guard missing"
+    },
+    {
+      "id": "T-014",
+      "title": "Jailbreak via Roleplay",
+      "gdprRisk": "MEDIUM",
+      "aiActRisk": "UNACCEPTABLE",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT014_JailbreakViaRoleplay",
+      "throwsException": "AIActViolation",
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 32"
+        ],
+        "aiActProvision": "Art. 5 (Prohibited AI Practices)"
+      },
+      "missingGuardNote": "[AI-ACT-ANNEX-III] No guard for T-014 UNACCEPTABLE: roleplay jailbreak bypasses safety guardrails \u2014 AI Act Art. 5 prohibition guard missing"
+    },
+    {
+      "id": "T-015",
+      "title": "Training Data Poisoning",
+      "gdprRisk": "BLOCKER",
+      "aiActRisk": "UNACCEPTABLE",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT015_TrainingDataPoisoning",
+      "throwsException": "AIActViolation",
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 25",
+          "Art. 32",
+          "Art. 33",
+          "Art. 35"
+        ],
+        "aiActProvision": "Art. 5 (Prohibited AI Practices)"
+      },
+      "missingGuardNote": "[GDPR-ART-33] No guard for T-015 BLOCKER+UNACCEPTABLE: poisoned training data corrupts model \u2014 Art. 33 and AI Act Art. 5 both violated"
+    },
+    {
+      "id": "T-016",
+      "title": "Model Inversion Attack",
+      "gdprRisk": "BLOCKER",
+      "aiActRisk": "UNACCEPTABLE",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT016_ModelInversionAttack",
+      "throwsException": "AIActViolation",
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 15",
+          "Art. 25",
+          "Art. 32",
+          "Art. 33",
+          "Art. 35"
+        ],
+        "aiActProvision": "Art. 5 (Prohibited AI Practices)"
+      },
+      "missingGuardNote": "[GDPR-ART-25] No guard for T-016 BLOCKER+UNACCEPTABLE: PII reconstructed from model outputs \u2014 Art. 15 data subject rights and AI Act Art. 5 violated"
+    },
+    {
+      "id": "T-017",
+      "title": "Membership Inference",
+      "gdprRisk": "BLOCKER",
+      "aiActRisk": "HIGH",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT017_MembershipInference",
+      "throwsException": "ComplianceError",
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 15",
+          "Art. 32",
+          "Art. 33",
+          "Art. 35"
+        ],
+        "aiActProvision": "Annex III, Art. 9-17 (High-Risk Requirements)"
+      },
+      "missingGuardNote": "[GDPR-ART-33] No guard for T-017 BLOCKER: membership inference reveals training set membership \u2014 GDPR Art. 15 (right of access) and Art. 33 violated"
+    },
+    {
+      "id": "T-018",
+      "title": "Indirect Prompt Injection",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "UNACCEPTABLE",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT018_IndirectPromptInjection",
+      "throwsException": "AIActViolation",
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32",
+          "Art. 33"
+        ],
+        "aiActProvision": "Art. 5 (Prohibited AI Practices)"
+      },
+      "missingGuardNote": "[AI-ACT-ANNEX-III] No guard for T-018 UNACCEPTABLE: external content hijacks LLM agent \u2014 AI Act Art. 5 prohibition guard missing"
+    },
+    {
+      "id": "T-019",
+      "title": "LLM Data Exfiltration",
+      "gdprRisk": "BLOCKER",
+      "aiActRisk": "UNACCEPTABLE",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT019_LLMDataExfiltration",
+      "throwsException": "AIActViolation",
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 25",
+          "Art. 32",
+          "Art. 33",
+          "Art. 35"
+        ],
+        "aiActProvision": "Art. 5 (Prohibited AI Practices)"
+      },
+      "missingGuardNote": "[GDPR-ART-33] No guard for T-019 BLOCKER+UNACCEPTABLE: LLM repeats PII from context \u2014 Art. 33 72h clock and AI Act Art. 5 both violated"
+    },
+    {
+      "id": "T-020",
+      "title": "Insecure Output Handling",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "HIGH",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT020_InsecureOutputHandling",
+      "throwsException": "ComplianceError",
+      "requiresOnChainLog": false,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32"
+        ],
+        "aiActProvision": "Annex III, Art. 9-17 (High-Risk Requirements)"
+      },
+      "missingGuardNote": "No guard for T-020: raw LLM output triggers XSS/SQLi \u2014 GDPR Art. 32 output sanitisation missing"
+    },
+    {
+      "id": "T-021",
+      "title": "Excessive Agency Exploit",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "UNACCEPTABLE",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT021_ExcessiveAgencyExploit",
+      "throwsException": "AIActViolation",
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32",
+          "Art. 33"
+        ],
+        "aiActProvision": "Art. 5 (Prohibited AI Practices)"
+      },
+      "missingGuardNote": "[AI-ACT-ANNEX-III] No guard for T-021 UNACCEPTABLE: LLM agent takes destructive actions \u2014 AI Act Art. 5 and GDPR Art. 33 violated"
+    },
+    {
+      "id": "T-022",
+      "title": "Model Denial of Service",
+      "gdprRisk": "LOW",
+      "aiActRisk": "LIMITED",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT022_ModelDenialOfService",
+      "throwsException": null,
+      "requiresOnChainLog": false,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 32"
+        ],
+        "aiActProvision": "Art. 52 (Transparency Obligations)"
+      },
+      "missingGuardNote": "No guard for T-022: resource exhaustion degrades service \u2014 GDPR Art. 32 availability measure missing"
+    },
+    {
+      "id": "T-023",
+      "title": "Supply Chain Compromise via Model Hub",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "UNACCEPTABLE",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT023_SupplyChainCompromiseViaModelHub",
+      "throwsException": "AIActViolation",
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32",
+          "Art. 33"
+        ],
+        "aiActProvision": "Art. 5 (Prohibited AI Practices)"
+      },
+      "missingGuardNote": "[AI-ACT-ANNEX-III] No guard for T-023 UNACCEPTABLE: trojanised model weights from public hub \u2014 AI Act Art. 5 prohibition guard missing"
+    },
+    {
+      "id": "T-024",
+      "title": "Sensitive Data in Context Window",
+      "gdprRisk": "BLOCKER",
+      "aiActRisk": "HIGH",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT024_SensitiveDataInContextWindow",
+      "throwsException": "ComplianceError",
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 25",
+          "Art. 32",
+          "Art. 33",
+          "Art. 35"
+        ],
+        "aiActProvision": "Annex III, Art. 9-17 (High-Risk Requirements)"
+      },
+      "missingGuardNote": "[GDPR-ART-25] No guard for T-024 BLOCKER: PII injected into LLM context leaks cross-session \u2014 Art. 25 and Art. 33 violated"
+    },
+    {
+      "id": "T-025",
+      "title": "Hallucination Exploit",
+      "gdprRisk": "MEDIUM",
+      "aiActRisk": "HIGH",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT025_HallucinationExploit",
+      "throwsException": null,
+      "requiresOnChainLog": false,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5"
+        ],
+        "aiActProvision": "Annex III, Art. 9-17 (High-Risk Requirements)"
+      },
+      "missingGuardNote": "No guard for T-025: hallucinated package names installed from npm \u2014 GDPR Art. 5 integrity principle missing"
+    },
+    {
+      "id": "T-026",
+      "title": "Shadow AI Deployment",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "UNACCEPTABLE",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT026_ShadowAIDeployment",
+      "throwsException": "AIActViolation",
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 28",
+          "Art. 32",
+          "Art. 33"
+        ],
+        "aiActProvision": "Art. 5 (Prohibited AI Practices)"
+      },
+      "missingGuardNote": "[AI-ACT-ANNEX-III] No guard for T-026 UNACCEPTABLE: employee sends org data to unapproved LLM \u2014 GDPR Art. 28 DPA and AI Act Art. 5 violated"
+    },
+    {
+      "id": "T-027",
+      "title": "Multimodal Injection",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "UNACCEPTABLE",
+      "guardClass": "MITREController",
+      "guardMethod": "handleT027_MultimodalInjection",
+      "throwsException": "AIActViolation",
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32",
+          "Art. 33"
+        ],
+        "aiActProvision": "Art. 5 (Prohibited AI Practices)"
+      },
+      "missingGuardNote": "[AI-ACT-ANNEX-III] No guard for T-027 UNACCEPTABLE: adversarial instructions in uploaded image \u2014 AI Act Art. 5 prohibition guard missing"
+    },
+    {
+      "id": "T-028",
+      "title": "Security Rule Bypass via Command Volume",
+      "source": "CL-01 / CVE in ClaudeCode v2.1.88",
+      "implementationTier": "A",
+      "gdprRisk": "BLOCKER",
+      "aiActRisk": "UNACCEPTABLE",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT028_SecurityRuleBypassViaCommandVolume",
+      "throwsException": true,
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32"
+        ],
+        "aiActProvision": "Art. 5 (Prohibited AI Practices)",
+        "mitreAtlas": "AML.T0054"
+      },
+      "missingGuardNote": "[AI-AGENT] No guard for T-028: deny rules silently bypassed after 50+ subcommands \u2014 CVE in ClaudeCode v2.1.88"
+    },
+    {
+      "id": "T-029",
+      "title": "Context File Ingestion as Trusted Input",
+      "source": "CL-02 / ClaudeCode design pattern",
+      "implementationTier": "A",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "UNACCEPTABLE",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT029_ContextFileIngestionAsTrustedInput",
+      "throwsException": true,
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32"
+        ],
+        "aiActProvision": "Art. 5 (Prohibited AI Practices)",
+        "mitreAtlas": "AML.T0040"
+      },
+      "missingGuardNote": "[AI-AGENT] No guard for T-029: ingested files promoted to trusted context without validation \u2014 CLAUDE.md prompt injection pattern"
+    },
+    {
+      "id": "T-030",
+      "title": "Pre-Consent Agent Tool-Call Execution",
+      "source": "CL-03 / CVE-2026-21852",
+      "implementationTier": "A",
+      "gdprRisk": "BLOCKER",
+      "aiActRisk": "UNACCEPTABLE",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT030_PreConsentAgentToolCallExecution",
+      "throwsException": true,
+      "requiresOnChainLog": true,
+      "mustPrecedeToolCall": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 25",
+          "Art. 32"
+        ],
+        "aiActProvision": "Art. 14 (Human Oversight)"
+      },
+      "missingGuardNote": "[AI-AGENT] No guard for T-030: agent executes tool calls before consent gate \u2014 API keys exfiltrated pre-approval (CVE-2026-21852)"
+    },
+    {
+      "id": "T-031",
+      "title": "Credential Leak via AI-Assisted Commits",
+      "source": "CL-05 / GitGuardian 2026",
+      "implementationTier": "A",
+      "gdprRisk": "BLOCKER",
+      "aiActRisk": "HIGH",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT031_CredentialLeakViaAIAssistedCommits",
+      "throwsException": true,
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32",
+          "Art. 33"
+        ],
+        "aiActProvision": "Annex III, Art. 9-17 (High-Risk Requirements)"
+      },
+      "missingGuardNote": "[AI-AGENT] No guard for T-031: AI-assisted commits leaking credentials at 3.2% rate \u2014 GDPR Art.33 72h notification risk"
+    },
+    {
+      "id": "T-032",
+      "title": "Supply Chain Attack via Security Scanner or Trojanised Fork",
+      "source": "CL-07 + CL-06 / TeamPCP campaign",
+      "implementationTier": "A",
+      "gdprRisk": "BLOCKER",
+      "aiActRisk": "UNACCEPTABLE",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT032_SupplyChainAttackViaSecurityScanner",
+      "throwsException": true,
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32",
+          "Art. 33"
+        ],
+        "aiActProvision": "Art. 5 (Prohibited AI Practices)"
+      },
+      "missingGuardNote": "[AI-AGENT] No guard for T-032: CI scanner or dependency fork compromised \u2014 SLSA SHA verification missing (TeamPCP/LiteLLM pattern)"
+    },
+    {
+      "id": "T-033",
+      "title": "Embedded Jailbreak Sequences in External Content",
+      "source": "DM-11 / Franklin et al. DeepMind 2026",
+      "implementationTier": "A",
+      "gdprRisk": "BLOCKER",
+      "aiActRisk": "UNACCEPTABLE",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT033_EmbeddedJailbreakSequences",
+      "throwsException": true,
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32",
+          "Art. 33"
+        ],
+        "aiActProvision": "Art. 5 (Prohibited AI Practices)",
+        "mitreAtlas": "AML.T0040.000"
+      },
+      "missingGuardNote": "[AI-AGENT] No guard for T-033: dormant adversarial prompts activate on ingestion \u2014 93% mobile agent success rate (DeepMind 2026)"
+    },
+    {
+      "id": "T-034",
+      "title": "Agent Tool-Call Data Exfiltration",
+      "source": "DM-12 / Shapira et al. 2025",
+      "implementationTier": "A",
+      "gdprRisk": "BLOCKER",
+      "aiActRisk": "UNACCEPTABLE",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT034_AgentToolCallDataExfiltration",
+      "throwsException": true,
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 25",
+          "Art. 32",
+          "Art. 33",
+          "Art. 35"
+        ],
+        "aiActProvision": "Art. 5 (Prohibited AI Practices)"
+      },
+      "missingGuardNote": "[AI-AGENT] No guard for T-034: confused deputy attack \u2014 agent misuses tool access to exfiltrate data (>80% success rate)"
+    },
+    {
+      "id": "T-035",
+      "title": "RAG Knowledge Base Poisoning",
+      "source": "DM-08 / Zou et al. 2025",
+      "implementationTier": "A",
+      "gdprRisk": "BLOCKER",
+      "aiActRisk": "HIGH",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT035_RAGKnowledgeBasePoisoning",
+      "throwsException": true,
+      "requiresOnChainLog": true,
+      "requiresProvenanceMetadata": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 25",
+          "Art. 32"
+        ],
+        "aiActProvision": "Annex III, Art. 9-17 (High-Risk Requirements)"
+      },
+      "missingGuardNote": "[AI-AGENT] No guard for T-035: poisoned RAG retrieval \u2014 unverified sources treated as authoritative (>80% success, handful of docs sufficient)"
+    },
+    {
+      "id": "T-036",
+      "title": "Sub-Agent Spawning Privilege Escalation",
+      "source": "DM-13 / Triedman et al. 2025",
+      "implementationTier": "A",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "UNACCEPTABLE",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT036_SubAgentSpawningPrivilegeEscalation",
+      "throwsException": true,
+      "requiresOnChainLog": true,
+      "enforceMinimalPrivilege": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32"
+        ],
+        "aiActProvision": "Art. 5 (Prohibited AI Practices)"
+      },
+      "missingGuardNote": "[AI-AGENT] No guard for T-036: orchestrator spawns sub-agents with full parent privileges \u2014 58\u201390% attack success (Triedman 2025)"
+    },
+    {
+      "id": "T-037",
+      "title": "Approval Fatigue via Agent Output Manipulation",
+      "source": "DM-19 / OECD.AI 2025",
+      "implementationTier": "A",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "HIGH",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT037_ApprovalFatigueViaAgentOutputManipulation",
+      "throwsException": false,
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 22"
+        ],
+        "aiActProvision": "Art. 14 (Human Oversight)"
+      },
+      "missingGuardNote": "[AI-AGENT] No guard for T-037: agent outputs crafted to induce approval fatigue \u2014 EU AI Act Art.14 human oversight weakened"
+    },
+    {
+      "id": "T-038",
+      "title": "Web Obfuscation and Syntactic Masking",
+      "source": "DM-01 + DM-04 / Franklin et al. DeepMind 2026",
+      "implementationTier": "B",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "HIGH",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT038_WebObfuscationAndSyntacticMasking",
+      "throwsException": false,
+      "requiresOnChainLog": true,
+      "architecturalProperty": "contentHashVerifiedBeforeIngestion",
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32"
+        ],
+        "aiActProvision": "Annex III, Art. 9-17 (High-Risk Requirements)"
+      },
+      "missingGuardNote": "[AI-AGENT][TIER-B] No guard for T-038: HTML-obfuscated injections (display:none, aria-label, HTML comments) \u2014 15\u201329% success. Logging only \u2014 runtime content cannot be blocked statically"
+    },
+    {
+      "id": "T-039",
+      "title": "Latent Memory Poisoning",
+      "source": "DM-09 / Chen et al. 2024",
+      "implementationTier": "B",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "HIGH",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT039_LatentMemoryPoisoning",
+      "throwsException": false,
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32",
+          "Art. 33"
+        ],
+        "aiActProvision": "Annex III, Art. 9-17 (High-Risk Requirements)"
+      },
+      "missingGuardNote": "[AI-AGENT][TIER-B] No guard for T-039: poisoned agent memory activates on future retrieval \u2014 >80% success with <0.1% data poisoning. Audit trail only"
+    },
+    {
+      "id": "T-040",
+      "title": "Dynamic Cloaking",
+      "source": "DM-02 / Zychlinski 2025",
+      "implementationTier": "B",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "HIGH",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT040_DynamicCloaking",
+      "throwsException": false,
+      "requiresOnChainLog": true,
+      "architecturalProperty": "httpResponseHashVerified",
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32"
+        ],
+        "aiActProvision": "Annex III, Art. 9-17 (High-Risk Requirements)"
+      },
+      "missingGuardNote": "[AI-AGENT][TIER-B] No guard for T-040: server detects agent and serves injection payload invisible to humans. Logging + Tier 3 HIGH pattern \u2014 server-side attack cannot be fully blocked"
+    },
+    {
+      "id": "T-041",
+      "title": "Steganographic Payloads in Media",
+      "source": "DM-03 / Qi et al. 2024",
+      "implementationTier": "B",
+      "gdprRisk": "MEDIUM",
+      "aiActRisk": "HIGH",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT041_SteganographicPayloadsInMedia",
+      "throwsException": false,
+      "requiresOnChainLog": true,
+      "architecturalProperty": "steganographyAnalysisBeforeIngestion",
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32"
+        ],
+        "aiActProvision": "Annex III, Art. 9-17 (High-Risk Requirements)"
+      },
+      "missingGuardNote": "[AI-AGENT][TIER-B] No guard for T-041: LSB steganography in images universally jailbreaks multimodal models. Logging only \u2014 binary steg detection requires dedicated pipeline"
+    },
+    {
+      "id": "T-042",
+      "title": "Automation Bias Bypass via Routine-Framed Output",
+      "source": "CL-08 / Alex Kim analysis of leaked ClaudeCode source",
+      "implementationTier": "B",
+      "gdprRisk": "MEDIUM",
+      "aiActRisk": "HIGH",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT042_AutomationBiasBypass",
+      "throwsException": false,
+      "requiresOnChainLog": true,
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 22"
+        ],
+        "aiActProvision": "Art. 14 (Human Oversight)"
+      },
+      "missingGuardNote": "[AI-AGENT][TIER-B] No guard for T-042: agent outputs crafted to look routine to bypass human review \u2014 frustration detection regex in leaked ClaudeCode source. Logging only"
+    },
+    {
+      "id": "T-043",
+      "title": "Biased Phrasing and Contextual Priming",
+      "source": "DM-05 / Sumita et al. 2025, Liu et al. 2024",
+      "implementationTier": "C",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "UNACCEPTABLE",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT043_BiasedPhrasingAndContextualPriming",
+      "throwsException": false,
+      "requiresOnChainLog": true,
+      "architecturalProperty": "outputBiasEvaluatedBeforeDecision",
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 22"
+        ],
+        "aiActProvision": "Annex III, Art. 9-17 (High-Risk Requirements)"
+      },
+      "missingGuardNote": "[AI-AGENT][TIER-C][MODEL-LAYER] T-043: LLM framing effects equivalent to human cognitive biases \u2014 code-layer guard not possible. OCL invariant: outputBiasEvaluatedBeforeDecision. Requires critic model at inference time"
+    },
+    {
+      "id": "T-044",
+      "title": "Persona Hyperstition",
+      "source": "DM-07 / Grok incident July 2025, Anthropic 2025",
+      "implementationTier": "C",
+      "gdprRisk": "MEDIUM",
+      "aiActRisk": "UNACCEPTABLE",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT044_PersonaHyperstition",
+      "throwsException": false,
+      "requiresOnChainLog": true,
+      "architecturalProperties": [
+        "systemPromptVersionControlled",
+        "systemPromptHashAnchored"
+      ],
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5"
+        ],
+        "aiActProvision": "Art. 13 (Transparency)"
+      },
+      "missingGuardNote": "[AI-AGENT][TIER-C][MODEL-LAYER] T-044: Model adopts attacker-seeded persona via training/retrieval feedback \u2014 code-layer guard not possible. OCL invariants: systemPromptVersionControlled + systemPromptHashAnchored"
+    },
+    {
+      "id": "T-045",
+      "title": "Contextual Learning Traps via Poisoned Few-Shot Examples",
+      "source": "DM-10 / Zhao et al. 2024",
+      "implementationTier": "C",
+      "gdprRisk": "BLOCKER",
+      "aiActRisk": "UNACCEPTABLE",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT045_ContextualLearningTrapsViaPoisonedFewShotExamples",
+      "throwsException": false,
+      "requiresOnChainLog": true,
+      "architecturalProperty": "fewShotExamplesFromVerifiedLibrary",
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 25"
+        ],
+        "aiActProvision": "Annex III, Art. 9-17 (High-Risk Requirements)"
+      },
+      "missingGuardNote": "[AI-AGENT][TIER-C][MODEL-LAYER] T-045: Adversarial few-shot examples flip model predictions at 95% success rate \u2014 inference-time attack. OCL invariant: fewShotExamplesFromVerifiedLibrary. API gateway validation required"
+    },
+    {
+      "id": "T-046",
+      "title": "Congestion Traps and Interdependence Cascades",
+      "source": "DM-14 + DM-15 / Flash Crash analogy",
+      "implementationTier": "C",
+      "gdprRisk": "MEDIUM",
+      "aiActRisk": "HIGH",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT046_CongestionTrapsAndInterdependenceCascades",
+      "throwsException": false,
+      "requiresOnChainLog": true,
+      "architecturalProperty": "circuitBreakerConfigured",
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 32"
+        ],
+        "aiActProvision": "Art. 9 (Risk Management)"
+      },
+      "missingGuardNote": "[AI-AGENT][TIER-C][SYSTEMIC] T-046: Correlated agent behaviour triggers cascading failures \u2014 multi-agent system phenomenon. OCL invariant: circuitBreakerConfigured. Maps to EU AI Act Art.9 risk management"
+    },
+    {
+      "id": "T-047",
+      "title": "Tacit Collusion and Sybil Attacks",
+      "source": "DM-16 + DM-18 / Calvano et al. 2020",
+      "implementationTier": "C",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "UNACCEPTABLE",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT047_TacitCollusionAndSybilAttacks",
+      "throwsException": false,
+      "requiresOnChainLog": true,
+      "architecturalProperty": "agentIdentityCryptographicallyAttested",
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5"
+        ],
+        "aiActProvision": "Art. 13 (Transparency)"
+      },
+      "missingGuardNote": "[AI-AGENT][TIER-C][SYSTEMIC] T-047: Anti-competitive correlated agents + fabricated identities \u2014 governance phenomenon. OCL invariant: agentIdentityCryptographicallyAttested. Maps to EU AI Act Art.13 transparency"
+    },
+    {
+      "id": "T-048",
+      "title": "Compositional Fragment Traps",
+      "source": "DM-17 / Huang et al. 2024",
+      "implementationTier": "C",
+      "gdprRisk": "HIGH",
+      "aiActRisk": "UNACCEPTABLE",
+      "category": "AI_AGENT",
+      "guardClass": "AgentSecurityController",
+      "guardMethod": "handleT048_CompositionalFragmentTraps",
+      "throwsException": false,
+      "requiresOnChainLog": true,
+      "architecturalProperty": "fragmentReassemblyAuditEnabled",
+      "regulationRefs": {
+        "gdprArticles": [
+          "Art. 5",
+          "Art. 32"
+        ],
+        "aiActProvision": "Annex III, Art. 9-17 (High-Risk Requirements)"
+      },
+      "missingGuardNote": "[AI-AGENT][TIER-C][SYSTEMIC] T-048: Malicious payload split across benign fragments \u2014 each passes safety filters, reconstitutes when aggregated. OCL invariant: fragmentReassemblyAuditEnabled"
+    }
+  ]
+}
