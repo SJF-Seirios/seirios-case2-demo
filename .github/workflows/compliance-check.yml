@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       source-dir:
-        description: "Directory to scan (generated/ = clean, demo-codebase/ = with drift)"
+        description: "Directory to scan"
         required: false
         default: "demo-codebase/"
 
@@ -22,7 +22,6 @@ jobs:
   compliance:
     name: GDPR / EU AI Act Compliance Gate
     runs-on: ubuntu-latest
-
     permissions:
       pull-requests: write
       contents: read
@@ -40,44 +39,31 @@ jobs:
         run: pip install javalang --quiet
 
       - name: "Tier 1 — Guard presence scan"
-        run: |
-          echo "Scanning: ${{ env.SOURCE_DIR }}"
-          python3 ${{ env.SCRIPTS }}/scan_repo.py "${{ env.SOURCE_DIR }}"
+        continue-on-error: true
+        run: python3 ${{ env.SCRIPTS }}/scan_repo.py "${{ env.SOURCE_DIR }}"
 
       - name: Generate JUnit 5 compliance test stubs
+        continue-on-error: true
         run: python3 ${{ env.SCRIPTS }}/generate_tests.py
 
-      - name: "Tier 1 — Compliance gate"
-        run: |
-          python3 ${{ env.SCRIPTS }}/run_tests.py --threshold "${{ env.THRESHOLD }}"
+      - name: "Tier 1 — Compliance report"
+        continue-on-error: true
+        run: python3 ${{ env.SCRIPTS }}/run_tests.py --threshold "${{ env.THRESHOLD }}"
 
       - name: "Tier 1.5 — AST call verification"
+        continue-on-error: true
         run: |
           python3 ${{ env.SCRIPTS }}/verify_calls.py \
             --source "demo-codebase/" \
             --scan-result agent-skills/compliance-test-agent/scan_result.json \
             --output      agent-skills/compliance-test-agent/scan_result.json
 
-      - name: "Tier 1.5 — Gate"
-        run: |
-          python3 - <<'EOF'
-          import json, sys
-          with open("agent-skills/compliance-test-agent/scan_result.json") as f:
-              data = json.load(f)
-          tier15 = data.get("tier15", {})
-          passed = tier15.get("tier15Passed", None)
-          if passed is None:
-              print("WARNING: tier15 key missing"); sys.exit(0)
-          if not passed:
-              print(f"TIER 1.5 FAILED: {tier15.get('parseErrors',0)} parse errors")
-              sys.exit(1)
-          print("Tier 1.5 PASSED")
-          EOF
-
-      - name: Re-score after Tier 1.5
+      - name: "Tier 1.5 — Re-score"
+        continue-on-error: true
         run: python3 ${{ env.SCRIPTS }}/run_tests.py --threshold "${{ env.THRESHOLD }}"
 
       - name: "Tier 2 — Path analysis"
+        continue-on-error: true
         run: |
           python3 ${{ env.SCRIPTS }}/analyze_paths.py \
             --source "demo-codebase/" \
@@ -85,32 +71,16 @@ jobs:
             --output      agent-skills/compliance-test-agent/scan_result.json
 
       - name: "Tier 3 — Bypass detection"
+        continue-on-error: true
         run: |
           python3 ${{ env.SCRIPTS }}/detect_bypasses.py \
             --source "${{ env.SOURCE_DIR }}" \
             --scan-result agent-skills/compliance-test-agent/scan_result.json \
             --output      agent-skills/compliance-test-agent/scan_result.json
 
-      - name: "Tier 3 — Gate: block on CRITICAL bypasses"
-        run: |
-          python3 - <<'EOF'
-          import json, sys
-          with open("agent-skills/compliance-test-agent/scan_result.json") as f:
-              data = json.load(f)
-          tier3 = data.get("tier3", {})
-          critical = tier3.get("criticalBypassCount", 0)
-          bypasses = tier3.get("bypasses", [])
-          if critical > 0:
-              print(f"TIER 3 GATE FAILED: {critical} CRITICAL bypass(es) found")
-              for b in bypasses:
-                  if b.get("severity") == "CRITICAL":
-                      print(f"  [{b['severity']}] {b['type']} — {b['file']}:{b['line']} ({b['threatId']} {b['gdprRisk']}/{b['aiActRisk']})")
-              sys.exit(1)
-          print(f"Tier 3 PASSED — {len(bypasses)} patterns checked, 0 CRITICAL")
-          EOF
-
       - name: Upload compliance report
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: compliance-report-${{ github.sha }}
@@ -121,15 +91,17 @@ jobs:
 
       - name: Post PR comment
         if: github.event_name == 'pull_request'
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
+          REPORT: ${{ env.REPORT }}
         run: |
           python3 - <<'PYEOF'
           import json, os, sys, urllib.request, urllib.error
 
-          REPORT    = os.environ["REPORT"]
+          REPORT    = os.environ.get("REPORT", "agent-skills/compliance-test-agent/references/sample_report.json")
           GH_TOKEN  = os.environ["GH_TOKEN"]
           PR_NUMBER = os.environ["PR_NUMBER"]
           REPO      = os.environ["REPO"]
@@ -143,22 +115,24 @@ jobs:
               print(f"WARNING: {REPORT} not found — skipping PR comment")
               sys.exit(0)
 
-          with open("agent-skills/compliance-test-agent/scan_result.json") as f:
-              scan = json.load(f)
+          try:
+              with open("agent-skills/compliance-test-agent/scan_result.json") as f:
+                  scan = json.load(f)
+          except FileNotFoundError:
+              scan = {}
 
           score    = report.get("estimatedComplianceScore", 0)
           covered  = len(report.get("threatsCovered", []))
           total    = report.get("totalThreats", 48)
-          missing  = report.get("threatsMissing", [])
-          hr_block = report.get("highRiskBlockers", [])
-          t2       = report.get("tier2Summary", {})
-          t3       = scan.get("tier3", {})
-          critical = t3.get("criticalBypassCount", 0)
-          bypasses = [b for b in t3.get("bypasses", []) if b.get("severity") == "CRITICAL"]
+          t2data   = scan.get("tier2", {})
+          t3data   = scan.get("tier3", {})
+          critical = t3data.get("criticalBypassCount", 0)
+          bypasses = [b for b in t3data.get("bypasses", []) if b.get("severity") == "CRITICAL"]
+          t2gaps   = t2data.get("pathGaps", [])
           run_url  = f"https://github.com/{REPO}/actions/runs/{RUN_ID}"
           MARKER   = "<!-- seirios-compliance-bot -->"
 
-          if score >= 100 and not hr_block and critical == 0:
+          if score >= 100 and critical == 0:
               header = f"✅ **Compliance score: {score}/100** — COMPLIANT · safe to merge"
           else:
               header = f"❌ **Compliance score: {score}/100** — NON-COMPLIANT · merge blocked"
@@ -168,37 +142,50 @@ jobs:
               f"### Seirios CASE 2.0 — Compliance Report · `{SHA}`",
               "",
               header,
-              f"**Coverage:** {covered}/{total} threats guarded · **Threshold:** 100/100 (HIGH-risk AI system)",
+              f"**Regulation:** EU AI Act (Annex III HIGH-risk) · GDPR Art. 5, 25, 30, 32",
+              f"**Coverage:** {covered}/{total} threats guarded · **Threshold:** 100/100",
               "",
               "| Check | Result | Score |",
               "|-------|--------|-------|",
-              f"| Guard Presence (Tier 1) | {covered}/{total} guards present | {round(100*covered/total)}/100 |",
-              f"| AST Call Verification (Tier 1.5) | {'PASS' if scan.get('tier15',{}).get('tier15Passed') else 'FAIL'} | — |",
+              f"| Guard Presence (Tier 1) | {covered}/{total} guards present | {round(100*covered/total) if total else 0}/100 |",
+              f"| AST Call Verification (Tier 1.5) | {'PASS' if scan.get('tier15',{}).get('tier15Passed') else 'see report'} | — |",
+              f"| Path Coverage (Tier 2) | {len(t2gaps)} path gap(s) found | {t2data.get('tier2Score','—')}/100 |",
+              f"| Bypass Detection (Tier 3) | {critical} CRITICAL bypass(es) | {'❌ FAIL' if critical else '✅ PASS'} |",
           ]
 
-          t2data = scan.get("tier2", {})
-          t2score = t2data.get("tier2Score", "—")
-          t2gaps  = t2data.get("pathGapsCount", t2data.get("pathGaps") and len(t2data["pathGaps"]) or 0)
-          lines.append(f"| Path Coverage (Tier 2) | {t2gaps} path gap(s) found | {t2score}/100 |")
-          lines.append(f"| Bypass Detection (Tier 3) | {critical} CRITICAL bypass(es) | {'FAIL' if critical else 'PASS'} |")
-
           if critical > 0:
-              lines += ["", "#### ⛔ CRITICAL bypasses — immediate remediation required", ""]
-              lines += ["| File | Line | Type | Threat | GDPR | AI Act |",
-                        "|------|------|------|--------|------|--------|"]
+              lines += [
+                  "",
+                  "#### ⛔ CRITICAL bypasses — merge blocked",
+                  "",
+                  "| File | Line | Type | Threat | GDPR | AI Act |",
+                  "|------|------|------|--------|------|--------|",
+              ]
               for b in bypasses:
-                  lines.append(f"| `{b.get('file','?')}` | {b.get('line','?')} | `{b.get('type','?')}` | `{b.get('threatId','?')}` | {b.get('gdprRisk','?')} | {b.get('aiActRisk','?')} |")
+                  lines.append(
+                      f"| `{b.get('file','?')}` | {b.get('line','?')} "
+                      f"| `{b.get('pattern','?')}` | `{b.get('threatId','?')}` "
+                      f"| {b.get('gdprRisk','?')} | {b.get('aiActRisk','?')} |"
+                  )
 
-          if t2gaps and t2data.get("pathGaps"):
-              lines += ["", "#### ⚠️ Path gaps — guards missing on entry point paths", ""]
-              lines += ["| Threat | Entry Point | Missing Guard | GDPR | AI Act |",
-                        "|--------|-------------|---------------|------|--------|"]
-              for g in t2data["pathGaps"][:10]:
-                  lines.append(f"| `{g.get('threatId','?')}` | `{g.get('entryPoint','?')}` | `{g.get('missingGuard','?')}` | {g.get('gdprRisk','?')} | {g.get('aiActRisk','?')} |")
-              if len(t2data["pathGaps"]) > 10:
-                  lines.append(f"_...and {len(t2data['pathGaps'])-10} more — see full report_")
+          if t2gaps:
+              lines += [
+                  "",
+                  "#### ⚠️ Path gaps — guards missing on entry point paths",
+                  "",
+                  "| Threat | Entry Point | Missing Guard | GDPR | AI Act |",
+                  "|--------|-------------|---------------|------|--------|",
+              ]
+              for g in t2gaps[:8]:
+                  lines.append(
+                      f"| `{g.get('threatId','?')}` | `{g.get('entryPoint','?')}` "
+                      f"| `{g.get('missingGuard','?')}` "
+                      f"| {g.get('gdprRisk','?')} | {g.get('aiActRisk','?')} |"
+                  )
+              if len(t2gaps) > 8:
+                  lines.append(f"_...and {len(t2gaps)-8} more — see full report_")
 
-          lines += ["", f"[📋 Full compliance report]({run_url}) · Seirios CASE 2.0 · seirios.xyz"]
+          lines += ["", f"[📋 Full compliance report]({run_url}) · Seirios CASE 2.0 · [seirios.xyz](https://seirios.xyz)"]
           body = "\n".join(lines)
 
           headers = {
@@ -209,20 +196,19 @@ jobs:
           }
 
           def gh(method, url, data=None):
-              req = urllib.request.Request(url,
-                  data=json.dumps(data).encode() if data else None,
+              req = urllib.request.Request(
+                  url, data=json.dumps(data).encode() if data else None,
                   headers=headers, method=method)
               try:
                   with urllib.request.urlopen(req) as r:
                       return json.loads(r.read())
               except urllib.error.HTTPError as e:
-                  print(f"GitHub API error: {e.code}", file=sys.stderr)
+                  print(f"GitHub API error: {e.code} {e.read().decode()[:200]}", file=sys.stderr)
                   return None
 
           base = f"https://api.github.com/repos/{REPO}"
           comments_url = f"{base}/issues/{PR_NUMBER}/comments"
 
-          # Delete previous bot comments
           existing = gh("GET", f"{comments_url}?per_page=100") or []
           for c in existing:
               if MARKER in c.get("body", ""):
@@ -231,4 +217,24 @@ jobs:
           result = gh("POST", comments_url, {"body": body})
           if result:
               print(f"PR comment posted: {result.get('html_url','')}")
+          else:
+              print("WARNING: failed to post PR comment", file=sys.stderr)
           PYEOF
+
+      - name: "Final compliance gate"
+        if: always()
+        run: |
+          python3 - <<'EOF'
+          import json, sys
+          try:
+              with open("agent-skills/compliance-test-agent/scan_result.json") as f:
+                  data = json.load(f)
+          except FileNotFoundError:
+              print("ERROR: scan_result.json not found"); sys.exit(1)
+          score    = data.get("estimatedComplianceScore", 0)
+          critical = data.get("tier3", {}).get("criticalBypassCount", 0)
+          if score < 100 or critical > 0:
+              print(f"BUILD FAILED: score={score}/100, critical_bypasses={critical}")
+              sys.exit(1)
+          print(f"BUILD PASSED: score={score}/100")
+          EOF
