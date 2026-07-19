@@ -235,5 +235,3 @@ jobs:
           if result:
               print(f"PR comment posted: {result.get('html_url','')}")
           PYEOF
-        env:
-          REPORT: ${{ env.REPORT }}
